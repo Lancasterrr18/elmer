@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elmer Garage | Premium Araç Kaplama Merkezi - Bahçelievler</title>
+    <meta name="description" content="İstanbul Bahçelievler'de premium PPF kaplama, cam filmi ve renkli araç kaplama merkezi. Aracınızı baştan yaratın.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        elmer: {
+                            red: '#E50914', // Aggressive Red
+                            darkred: '#B80710',
+                            black: '#050505',
+                            gray: '#121212',
+                            lightgray: '#1E1E1E'
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+        }
+        
+        /* Custom Scrollbar for Premium Feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E1E1E;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+
+        /* Subtle red glow effect for premium feel */
+        .glow-red {
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.5);
+        }
+        
+        /* Gradient text for headings */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg {
+            background-image: radial-gradient(circle at center, rgba(5,5,5,0.4) 0%, rgba(5,5,5,1) 100%), url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* FAQ Accordion Transitions */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-elmer-red selection:text-white">
+
+    <!-- Global Variables for WhatsApp -->
+    <script>
+        const waNumber = "905307286886";
+        const waMessage = "Merhaba, araç kaplama fiyatı almak istiyorum. Araç modelim: ___";
+        const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+        
+        function openWhatsApp() {
+            window.open(waLink, '_blank');
+        }
+    </script>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-elmer-red text-white text-xs md:text-sm font-bold text-center py-2 px-4 cursor-pointer hover:bg-elmer-darkred transition-colors" onclick="openWhatsApp()">
+        🔥 BU HAFTAYA ÖZEL: Komple PPF Kaplamalarda Ücretsiz Detaylı İç Temizlik! <span class="underline ml-2">Hemen Bilgi Al</span>
+    </div>
+
+    <!-- Header / Navbar (Dynamic) -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent border-b border-transparent top-8 md:top-[36px]">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <span class="text-2xl md:text-3xl font-black italic tracking-tighter uppercase drop-shadow-lg">ELMER<span class="text-elmer-red">GARAGE</span></span>
+            </div>
+            <button onclick="openWhatsApp()" class="hidden md:flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg">
+                <span class="relative flex h-3 w-3 mr-1">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+                </span>
+                Fiyat Al
+            </button>
+            <button onclick="openWhatsApp()" class="md:hidden text-green-500 text-3xl drop-shadow-lg">
+                <i class="fab fa-whatsapp"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-[95vh] flex items-center pt-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-elmer-black/50 to-elmer-black"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div data-aos="fade-down" class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+                    🏆 Bahçelievler'in 1 Numaralı Kaplama Merkezi
+                </div>
+                
+                <h1 data-aos="zoom-in" data-aos-delay="100" class="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-none text-gradient drop-shadow-2xl">
+                    Aracını<br>
+                    <span class="text-elmer-red" style="-webkit-text-fill-color: #E50914; filter: drop-shadow(0 0 10px rgba(229,9,20,0.3));">Baştan Yarat</span>
+                </h1>
+                
+                <p data-aos="fade-up" data-aos-delay="200" class="text-xl md:text-2xl text-gray-300 font-medium tracking-wide">
+                    Profesyonel PPF Kaplama • Cam Filmi • Renk Değişim
+                </p>
+
+                <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                    <button onclick="openWhatsApp()" class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl font-bold px-8 py-4 rounded-full flex items-center justify-center gap-3 transition-all transform hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(34,197,94,0.4)]">
+                        <i class="fab fa-whatsapp text-2xl"></i> WhatsApp'tan Fiyat Al
+                    </button>
+                    <button onclick="openWhatsApp()" class="w-full sm:w-auto bg-transparent hover:bg-elmer-red text-white text-lg md:text-xl font-bold px-8 py-4 rounded-full flex items-center justify-center gap-3 transition-all transform hover:-translate-y-1 border-2 border-elmer-red">
+                        Müsaitlik Sor <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Brands Marquee -->
+    <div class="bg-elmer-gray border-y border-white/5 py-4 overflow-hidden relative">
+        <div class="absolute left-0 top-0 w-24 h-full bg-gradient-to-r from-elmer-gray to-transparent z-10"></div>
+        <div class="absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-elmer-gray to-transparent z-10"></div>
+        
+        <div class="whitespace-nowrap flex w-[200%] animate-marquee opacity-50">
+            <div class="flex-1 flex justify-around items-center text-xl md:text-2xl font-black uppercase tracking-widest text-gray-400">
+                <span>ORACAL</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>STEK</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>3M</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>AVERY DENNISON</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>SUNTEK</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>LLUMAR</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+            </div>
+            <div class="flex-1 flex justify-around items-center text-xl md:text-2xl font-black uppercase tracking-widest text-gray-400">
+                <span>ORACAL</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>STEK</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>3M</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>AVERY DENNISON</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>SUNTEK</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+                <span>LLUMAR</span> <i class="fas fa-certificate text-elmer-red text-sm"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="py-24 bg-elmer-black relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-elmer-red/5 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4 border-l-4 border-elmer-red pl-4 inline-block">Premium Hizmetlerimiz</h2>
+                <p class="text-gray-400 mt-2">Aracınıza değer katan profesyonel dokunuşlar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Service 1 -->
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-elmer-lightgray p-8 rounded-2xl border border-white/5 hover:border-elmer-red/50 transition-all duration-300 group flex flex-col justify-between h-full hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(229,9,20,0.1)] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-elmer-red/10 rounded-full blur-xl group-hover:bg-elmer-red/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-elmer-red to-elmer-darkred rounded-xl flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-shield-alt text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">PPF Şeffaf Koruma</h3>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Taş vurukları, kılcal çizikler, kuş pisliği ve dış etkenlere karşı %100 şeffaf poliüretan zırh. Aracınızın ilk günkü parlaklığını koruyun.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Kendini yenileyen teknoloji</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Sararma yapmaz</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> 5-10 yıl arası garanti seçenekleri</li>
+                        </ul>
+                    </div>
+                    <button onclick="openWhatsApp()" class="w-full bg-white/5 hover:bg-green-500/20 border border-white/10 hover:border-green-500/50 text-white hover:text-green-400 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all relative z-10">
+                        <i class="fab fa-whatsapp text-xl"></i> Fiyat Listesi İste
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-elmer-lightgray p-8 rounded-2xl border border-white/5 hover:border-elmer-red/50 transition-all duration-300 group flex flex-col justify-between h-full hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(229,9,20,0.1)] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-elmer-red/10 rounded-full blur-xl group-hover:bg-elmer-red/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-elmer-red to-elmer-darkred rounded-xl flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-tint text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Premium Cam Filmi</h3>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">UV ışınlarını %99'a kadar engelleyen, ısıyı kesen ve aracınıza premium bir görünüm katan yüksek kaliteli cam filmleri.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Isı ve UV koruması</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Gece görüşünü engellemez</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Kusursuz işçilik</li>
+                        </ul>
+                    </div>
+                    <button onclick="openWhatsApp()" class="w-full bg-white/5 hover:bg-green-500/20 border border-white/10 hover:border-green-500/50 text-white hover:text-green-400 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all relative z-10">
+                        <i class="fab fa-whatsapp text-xl"></i> Ton Seçeneklerini Gör
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div data-aos="fade-up" data-aos-delay="300" class="bg-elmer-lightgray p-8 rounded-2xl border border-white/5 hover:border-elmer-red/50 transition-all duration-300 group flex flex-col justify-between h-full hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(229,9,20,0.1)] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-elmer-red/10 rounded-full blur-xl group-hover:bg-elmer-red/20 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-elmer-red to-elmer-darkred rounded-xl flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-car text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Renkli Folyo Kaplama</h3>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">Aracınızın orijinal boyasına zarar vermeden rengini tamamen değiştirin. Mat, parlak, saten veya karbon seçenekleri.</p>
+                        <ul class="text-sm text-gray-500 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Boya koruma avantajı</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> İstenildiğinde sökülebilir</li>
+                            <li><i class="fas fa-check text-elmer-red mr-2"></i> Sınırsız renk skalası</li>
+                        </ul>
+                    </div>
+                    <button onclick="openWhatsApp()" class="w-full bg-white/5 hover:bg-green-500/20 border border-white/10 hover:border-green-500/50 text-white hover:text-green-400 font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all relative z-10">
+                        <i class="fab fa-whatsapp text-xl"></i> Renk Kartelası İste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Process Section (New) -->
+    <section class="py-20 bg-elmer-gray border-y border-white/5">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight mb-4">Nasıl <span class="text-elmer-red">İlerliyoruz?</span></h2>
+                <p class="text-gray-400">Aracınızı bize teslim etmenizden son ana kadar her şey kontrol altında.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-elmer-red/10 via-elmer-red to-elmer-red/10 -translate-y-1/2 z-0"></div>
+
+                <div data-aos="zoom-in" data-aos-delay="0" class="relative z-10 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-elmer-black border-4 border-elmer-red rounded-full flex items-center justify-center text-2xl font-black mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(229,9,20,0.5)]">1</div>
+                    <h4 class="font-bold text-lg mb-2">İletişim & Fiyat</h4>
+                    <p class="text-sm text-gray-400">WhatsApp'tan model belirtin, anında fiyat ve randevu alın.</p>
+                </div>
+                
+                <div data-aos="zoom-in" data-aos-delay="100" class="relative z-10 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-elmer-black border-4 border-elmer-red rounded-full flex items-center justify-center text-2xl font-black mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(229,9,20,0.5)]">2</div>
+                    <h4 class="font-bold text-lg mb-2">Ekspertiz & Yıkama</h4>
+                    <p class="text-sm text-gray-400">Aracınız incelenir, özel solüsyonlarla kaplamaya hazır hale getirilir.</p>
+                </div>
+
+                <div data-aos="zoom-in" data-aos-delay="200" class="relative z-10 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-elmer-black border-4 border-elmer-red rounded-full flex items-center justify-center text-2xl font-black mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(229,9,20,0.5)]">3</div>
+                    <h4 class="font-bold text-lg mb-2">Kusursuz Uygulama</h4>
+                    <p class="text-sm text-gray-400">Tozsuz ortamda, profesyonel ekibimiz tarafından milimetrik kaplama yapılır.</p>
+                </div>
+
+                <div data-aos="zoom-in" data-aos-delay="300" class="relative z-10 text-center group">
+                    <div class="w-20 h-20 mx-auto bg-green-500 border-4 border-green-400 rounded-full flex items-center justify-center text-2xl font-black mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(34,197,94,0.5)]"><i class="fas fa-check"></i></div>
+                    <h4 class="font-bold text-lg mb-2">Mükemmel Teslimat</h4>
+                    <p class="text-sm text-gray-400">Son kontroller yapılır ve yepyeni görünümlü aracınız teslim edilir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Works (Gallery) -->
+    <section class="py-24 bg-elmer-black">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 max-w-6xl mx-auto" data-aos="fade-up">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight mb-2">Örnek <span class="text-elmer-red">İşlerimiz</span></h2>
+                    <p class="text-gray-400">Garajımızdan çıkan bazı premium uygulamalar</p>
+                </div>
+                <button onclick="openWhatsApp()" class="hidden md:flex text-white bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full font-bold items-center gap-2 transition-all border border-white/10 mt-6 md:mt-0">
+                    <i class="fab fa-instagram text-xl"></i> Tümünü Instagram'da Gör
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Gallery Item 1 -->
+                <div data-aos="fade-up" data-aos-delay="100" class="relative group overflow-hidden rounded-2xl aspect-[4/5] bg-elmer-gray cursor-pointer border border-white/5" onclick="openWhatsApp()">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=600" alt="Peugeot 2008 PPF" class="w-full h-full object-cover opacity-80 group-hover:opacity-30 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6">
+                        <div class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-300">
+                            <h4 class="text-2xl font-bold mb-1">Peugeot 2008</h4>
+                            <p class="text-elmer-red font-semibold mb-6 flex items-center gap-2"><i class="fas fa-shield-alt text-sm"></i> Full PPF Kaplama</p>
+                            <div class="w-full bg-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fab fa-whatsapp text-xl"></i> Fiyat Al
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div data-aos="fade-up" data-aos-delay="200" class="relative group overflow-hidden rounded-2xl aspect-[4/5] bg-elmer-gray cursor-pointer border border-white/5" onclick="openWhatsApp()">
+                    <img src="https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&q=80&w=600" alt="Mini Countryman PPF" class="w-full h-full object-cover opacity-80 group-hover:opacity-30 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6">
+                        <div class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-300">
+                            <h4 class="text-2xl font-bold mb-1">Mini Countryman</h4>
+                            <p class="text-elmer-red font-semibold mb-6 flex items-center gap-2"><i class="fas fa-paint-roller text-sm"></i> Nardo Gri Folyo</p>
+                            <div class="w-full bg-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fab fa-whatsapp text-xl"></i> Fiyat Al
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div data-aos="fade-up" data-aos-delay="300" class="relative group overflow-hidden rounded-2xl aspect-[4/5] bg-elmer-gray cursor-pointer border border-white/5" onclick="openWhatsApp()">
+                    <img src="https://images.unsplash.com/photo-1555353540-64fd1b626084?auto=format&fit=crop&q=80&w=600" alt="BMW PPF" class="w-full h-full object-cover opacity-80 group-hover:opacity-30 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6">
+                        <div class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-300">
+                            <h4 class="text-2xl font-bold mb-1">BMW 3 Serisi</h4>
+                            <p class="text-elmer-red font-semibold mb-6 flex items-center gap-2"><i class="fas fa-tint text-sm"></i> PPF + Cam Filmi</p>
+                            <div class="w-full bg-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fab fa-whatsapp text-xl"></i> Fiyat Al
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div data-aos="fade-up" data-aos-delay="400" class="relative group overflow-hidden rounded-2xl aspect-[4/5] bg-elmer-gray cursor-pointer border border-white/5" onclick="openWhatsApp()">
+                    <img src="https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&q=80&w=600" alt="Mercedes PPF" class="w-full h-full object-cover opacity-80 group-hover:opacity-30 group-hover:scale-110 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6">
+                        <div class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-300">
+                            <h4 class="text-2xl font-bold mb-1">Mercedes G-Class</h4>
+                            <p class="text-elmer-red font-semibold mb-6 flex items-center gap-2"><i class="fas fa-car text-sm"></i> Saten Siyah Kaplama</p>
+                            <div class="w-full bg-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fab fa-whatsapp text-xl"></i> Fiyat Al
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden" data-aos="fade-up">
+                 <button onclick="openWhatsApp()" class="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2">
+                    Kendi Aracım İçin Fiyat Al <i class="fab fa-whatsapp text-green-500 text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Area -->
+    <section class="py-16 bg-elmer-gray border-y border-white/5">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-white/10">
+                <div data-aos="fade-up" data-aos-delay="0" class="p-4">
+                    <div class="bg-elmer-black w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 border border-white/10">
+                        <i class="fas fa-certificate text-2xl text-elmer-red"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-1">Sertifikalı Ürünler</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider">Garanti Belgeli</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="p-4">
+                    <div class="bg-elmer-black w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 border border-white/10">
+                        <i class="fas fa-tools text-2xl text-elmer-red"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-1">Tozsuz Ortam</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider">Kusursuz İşçilik</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="p-4">
+                    <div class="bg-elmer-black w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 border border-white/10">
+                        <i class="fas fa-clock text-2xl text-elmer-red"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-1">Zamanında Teslim</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider">Bekletmek Yok</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="p-4">
+                    <div class="bg-elmer-black w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 border border-white/10">
+                        <i class="fas fa-star text-2xl text-elmer-red"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-1">%100 Memnuniyet</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider">Referanslı Müşteriler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (New) -->
+    <section class="py-24 bg-elmer-black">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight mb-4">Sıkça Sorulan <span class="text-elmer-red">Sorular</span></h2>
+                <p class="text-gray-400">Aklınıza takılan her şey için buradayız.</p>
+            </div>
+
+            <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+                <!-- FAQ Item 1 -->
+                <div class="bg-elmer-lightgray border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>PPF Kaplama aracıma zarar verir mi?</span>
+                        <i class="fas fa-chevron-down text-elmer-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-elmer-black">
+                        <div class="px-6 py-4 text-gray-400 text-sm border-t border-white/5">
+                            Hayır, tam aksine PPF kaplama aracınızın orijinal boyasını taş vurukları, çizikler, güneş yanıkları ve asitli yağmurlardan korur. Söküldüğünde aracınız kaplandığı ilk günkü gibi tertemiz çıkar. <br><br>
+                            <span class="text-white font-semibold cursor-pointer text-green-500 hover:underline" onclick="openWhatsApp()">Detaylı bilgi için WhatsApp'tan yazın.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-elmer-lightgray border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Kaplama işlemi ne kadar sürüyor?</span>
+                        <i class="fas fa-chevron-down text-elmer-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-elmer-black">
+                        <div class="px-6 py-4 text-gray-400 text-sm border-t border-white/5">
+                            İşlem süresi aracınızın boyutuna ve seçilen pakete göre değişiklik gösterir. Genellikle komple PPF kaplama işlemleri kusursuz işçilik için 3 ila 5 gün arasında sürmektedir. Cam filmi işlemleri ise aynı gün teslim edilir.<br><br>
+                            <span class="text-white font-semibold cursor-pointer text-green-500 hover:underline" onclick="openWhatsApp()">Aracınıza özel süre ve fiyat bilgisi alın.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-elmer-lightgray border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Ürünleriniz garantili mi?</span>
+                        <i class="fas fa-chevron-down text-elmer-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-elmer-black">
+                        <div class="px-6 py-4 text-gray-400 text-sm border-t border-white/5">
+                            Evet! Elmer Garage olarak sadece kendini kanıtlamış dünya markalarıyla çalışıyoruz. Uyguladığımız PPF folyolar serisine göre 5 ile 10 yıl arası sararma, atma ve çatlamaya karşı resmi garantilidir.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10" data-aos="fade-up" data-aos-delay="200">
+                <button onclick="openWhatsApp()" class="text-gray-400 hover:text-white underline decoration-elmer-red underline-offset-4 transition-colors">
+                    Farklı bir sorum var
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRITICAL CTA SECTION -->
+    <section class="py-24 bg-elmer-red relative overflow-hidden">
+        <!-- Abstract background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute w-full h-full" style="background-image: repeating-linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), repeating-linear-gradient(45deg, #000 25%, #050505 25%, #050505 75%, #000 75%, #000); background-position: 0 0, 20px 20px; background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10 text-center" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight mb-8 drop-shadow-lg">Aracını Korumaya<br>Bugün Başla</h2>
+            
+            <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-400 text-white text-xl md:text-3xl font-black px-8 md:px-12 py-6 md:py-8 rounded-full inline-flex items-center justify-center gap-4 transition-all transform hover:scale-105 shadow-[0_0_50px_rgba(34,197,94,0.6)] border-4 border-white/20 group">
+                <i class="fab fa-whatsapp text-4xl md:text-6xl group-hover:rotate-12 transition-transform"></i>
+                <div class="text-left flex flex-col">
+                    <span>WHATSAPP'TAN YAZ</span>
+                    <span class="text-sm font-medium text-green-100 mt-1">Anında Fiyat Teklifi Al</span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Location & Contact info -->
+    <section class="py-0 bg-elmer-black flex flex-col md:flex-row border-t border-white/10">
+        <!-- Map -->
+        <div class="w-full md:w-1/2 h-[400px] md:h-auto bg-gray-900 relative">
+            <iframe 
+                src="https://maps.google.com/maps?q=Bahçelievler,%20İstanbul&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                class="absolute inset-0 w-full h-full"
+                style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        
+        <!-- Info -->
+        <div class="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-elmer-gray relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-elmer-red/5 rounded-full blur-[80px]"></div>
+            
+            <h3 class="text-3xl font-black uppercase mb-10 relative z-10" data-aos="fade-up">İletişim & Konum</h3>
+            
+            <div class="space-y-8 relative z-10">
+                <div class="flex items-start gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-elmer-black border border-elmer-red/30 rounded-full flex items-center justify-center text-elmer-red shrink-0 shadow-[0_0_15px_rgba(229,9,20,0.2)]">
+                        <i class="fas fa-map-marker-alt text-xl"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-gray-400 font-medium text-sm mb-1 uppercase tracking-wider">Garaj Adresi</h5>
+                        <p class="text-xl font-bold">Bahçelievler / İstanbul</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-elmer-black border border-green-500/30 rounded-full flex items-center justify-center text-green-500 shrink-0 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-gray-400 font-medium text-sm mb-1 uppercase tracking-wider">Hızlı İletişim</h5>
+                        <button onclick="openWhatsApp()" class="text-2xl font-black hover:text-green-400 transition-colors">
+                            0530 728 6886
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12" data-aos="fade-up" data-aos-delay="300">
+                <button onclick="openWhatsApp()" class="bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 transition-colors w-full md:w-auto">
+                    <i class="fas fa-location-arrow text-elmer-red"></i> Konum Lideri İste (WhatsApp)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 border-t border-white/10">
+        <div class="container mx-auto px-4 text-center">
+            <div class="text-2xl font-black italic tracking-tighter uppercase mb-4 opacity-50 cursor-pointer hover:opacity-100 transition-opacity" onclick="window.scrollTo(0,0)">
+                ELMER<span class="text-elmer-red">GARAGE</span>
+            </div>
+            <p class="text-gray-600 text-sm">© 2026 Elmer Garage. Tüm hakları saklıdır. Sadece randevu ile çalışılmaktadır.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON WITH TOOLTIP -->
+    <div class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[99] flex items-end justify-end flex-col gap-3">
+        <!-- Online Tooltip (Pulse) -->
+        <div class="bg-white text-black px-4 py-2 rounded-2xl rounded-br-none shadow-lg font-bold text-sm flex items-center gap-2 animate-bounce cursor-pointer hover:bg-gray-100" onclick="openWhatsApp()">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+            </span>
+            Online! Fiyat Sor
+        </div>
+        
+        <!-- Main Button -->
+        <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(34,197,94,0.6)] transition-transform hover:scale-110 group" aria-label="WhatsApp Destek">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-20 group-hover:animate-ping"></span>
+            <i class="fab fa-whatsapp text-4xl md:text-5xl relative z-10"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Navbar Scroll Effect
+        const header = document.getElementById('navbar');
+        const announcementBarHeight = 36; // Adjust based on top bar
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-elmer-black/95', 'backdrop-blur-md', 'border-white/10', 'py-4');
+                header.classList.remove('bg-transparent', 'border-transparent', 'py-6');
+                header.style.top = '0px';
+            } else {
+                header.classList.add('bg-transparent', 'border-transparent', 'py-6');
+                header.classList.remove('bg-elmer-black/95', 'backdrop-blur-md', 'border-white/10', 'py-4');
+                // Adjust for desktop/mobile announcement bar visibility
+                header.style.top = window.innerWidth > 768 ? '36px' : '32px'; 
+            }
+        });
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Close all others
+            document.querySelectorAll('.faq-content').forEach(el => {
+                if (el !== content) {
+                    el.style.maxHeight = null;
+                    el.previousElementSibling.querySelector('i').classList.remove('rotate-180');
+                    el.previousElementSibling.classList.remove('text-elmer-red');
+                }
+            });
+
+            // Toggle current
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+                button.classList.remove('text-elmer-red');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+                button.classList.add('text-elmer-red');
+            }
+        }
+    </script>
+</body>
+</html>
